@@ -1,0 +1,93 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { BellRing, CookingPot, Refrigerator, ShoppingBasket } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Logo } from "@/components/app/Logo";
+import hero from "@/assets/hero-ingredientes.jpg";
+
+export const Route = createFileRoute("/")({
+head: () => ({
+meta: [
+{ title: "Despensa Viva — receitas com o que você tem em casa" },
+{
+name: "description",
+content:
+"Cadastre os ingredientes da sua despensa, receba avisos de validade, receitas personalizadas e uma lista de compras inteligente.",
+},
+{ property: "og:title", content: "Despensa Viva — receitas com o que você tem em casa" },
+{
+property: "og:description",
+content: "Menos desperdício, mais sabor: receitas criadas a partir dos alimentos que você já tem.",
+},
+{ property: "og:type", content: "website" },
+{ name: "twitter:card", content: "summary_large_image" },
+],
+}),
+component: Landing,
+});
+
+const FEATURES = [
+{ icon: Refrigerator, title: "Sua despensa", text: "Cadastre ingredientes com quantidade e data de validade." },
+{ icon: CookingPot, title: "Receitas sob medida", text: "Saudável, massas, almoço e mais — criadas com o que você tem." },
+{ icon: BellRing, title: "Alertas de validade", text: "Saiba o que está quase vencendo e use antes de perder." },
+{ icon: ShoppingBasket, title: "Lista de compras", text: "Sugestões automáticas do que repor e do que falta." },
+];
+
+function Landing() {
+return (
+<div className="min-h-screen bg-background">
+    <header className="mx-auto flex h-20 max-w-6xl items-center justify-between px-4">
+        <Logo />
+        <Button asChild variant="ghost">
+            <Link to="/auth">Entrar</Link>
+        </Button>
+    </header>
+
+    <section className="relative overflow-hidden">
+        <img
+                src={hero}
+                alt="Ingredientes frescos sobre bancada branca"
+                width={1600}
+                height={1104}
+                className="absolute inset-0 h-full w-full object-cover object-right opacity-90"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-transparent" />
+        <div className="relative mx-auto max-w-6xl px-4 py-24 md:py-36">
+            <div className="max-w-xl animate-rise">
+            <span className="inline-flex rounded-full bg-primary-soft px-3 py-1 text-sm font-medium text-primary-deep">
+              Menos desperdício, mais sabor
+            </span>
+                <h1 className="mt-5 text-5xl font-semibold leading-[1.05] text-primary-deep md:text-6xl">
+                    O que tem na sua geladeira vira receita.
+                </h1>
+                <p className="mt-5 text-lg text-muted-foreground">
+                    Cadastre seus ingredientes, acompanhe a validade e receba receitas personalizadas e uma lista de compras
+                    pronta.
+                </p>
+                <div className="mt-8 flex flex-wrap gap-3">
+                    <Button asChild variant="hero" size="lg">
+                        <Link to="/auth">Começar grátis</Link>
+                    </Button>
+                    <Button asChild variant="soft" size="lg">
+                        <Link to="/auth">Já tenho conta</Link>
+                    </Button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section className="mx-auto grid max-w-6xl gap-5 px-4 py-20 sm:grid-cols-2 lg:grid-cols-4">
+        {FEATURES.map(({ icon: Icon, title, text }) => (
+        <div key={title} className="rounded-2xl border bg-card p-6 shadow-soft">
+            <span className="grid size-11 place-items-center rounded-xl bg-primary-soft text-primary">
+              <Icon className="size-5" />
+            </span>
+            <h3 className="mt-4 text-lg font-semibold text-primary-deep">{title}</h3>
+            <p className="mt-1 text-sm text-muted-foreground">{text}</p>
+        </div>
+        ))}
+    </section>
+
+    <footer className="border-t py-8 text-center text-sm text-muted-foreground">Despensa Viva · cozinhe com o que você tem</footer>
+</div>
+);
+}
